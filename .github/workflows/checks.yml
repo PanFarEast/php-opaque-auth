@@ -21,10 +21,14 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5', '8.6']
         variant: ['cli', 'zts']
+        include:
+          - php: '8.6'
+            variant: cli
+            image_variant: nts
     steps:
       - uses: actions/checkout@v4
       - name: Build PHP and Rust test environment
-        run: docker build --build-arg PHP_VERSION=${{ matrix.php }} --build-arg PHP_VARIANT=${{ matrix.variant }} -t opaque-check:${{ matrix.php }}-${{ matrix.variant }} -f tests/Dockerfile .
+        run: docker build --build-arg PHP_VERSION=${{ matrix.php }} --build-arg PHP_VARIANT=${{ matrix.variant }} --build-arg PHP_IMAGE_VARIANT=${{ matrix.image_variant || matrix.variant }} -t opaque-check:${{ matrix.php }}-${{ matrix.variant }} -f tests/Dockerfile .
       - name: Check extension, interoperability, and local PIE installation
         shell: bash
         run: |
@@ -40,10 +44,14 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5', '8.6']
         variant: ['cli', 'zts']
+        include:
+          - php: '8.6'
+            variant: cli
+            image_variant: nts
     steps:
       - uses: actions/checkout@v4
       - name: Build release installation test environment
-        run: docker build --build-arg PHP_VERSION=${{ matrix.php }} --build-arg PHP_VARIANT=${{ matrix.variant }} -t opaque-release:${{ matrix.php }}-${{ matrix.variant }} -f tests/Dockerfile .
+        run: docker build --build-arg PHP_VERSION=${{ matrix.php }} --build-arg PHP_VARIANT=${{ matrix.variant }} --build-arg PHP_IMAGE_VARIANT=${{ matrix.image_variant || matrix.variant }} -t opaque-release:${{ matrix.php }}-${{ matrix.variant }} -f tests/Dockerfile .
       - name: Install the public tagged version without a source checkout
         shell: bash
         env:

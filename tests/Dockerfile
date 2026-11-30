@@ -1,8 +1,10 @@
 ARG PHP_VERSION=8.3
 ARG PHP_VARIANT=cli
+# PHP 8.6 uses an explicit "nts" image tag; keep the expected runtime mode separate.
+ARG PHP_IMAGE_VARIANT=${PHP_VARIANT}
 FROM rust:1.95-bookworm AS rust
 
-FROM php:${PHP_VERSION}-${PHP_VARIANT}-bookworm
+FROM php:${PHP_VERSION}-${PHP_IMAGE_VARIANT}-bookworm
 COPY --from=rust /usr/local/cargo /usr/local/cargo
 COPY --from=rust /usr/local/rustup /usr/local/rustup
 ENV CARGO_HOME=/usr/local/cargo \
