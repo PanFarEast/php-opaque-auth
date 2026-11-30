@@ -32,13 +32,11 @@ original_path=$PATH
 # checkout or interfere with another PIE build running there.
 make_fixture() {
     fixture=$1
-    mkdir -p "$fixture/src" "$fixture/php" "$fixture/pie"
+    mkdir -p "$fixture/src" "$fixture/pie"
     cp "$root/Cargo.toml" "$fixture/"
     [ ! -f "$root/Cargo.lock" ] || cp "$root/Cargo.lock" "$fixture/"
     cp "$root/composer.json" "$fixture/"
     cp "$root/src/lib.rs" "$fixture/src/"
-    cp "$root/php/composer.json" "$fixture/php/"
-    cp "$root/php/Opaque.php" "$fixture/php/"
     cp "$root/pie/config.m4" "$root/pie/build.sh" "$fixture/pie/"
 }
 

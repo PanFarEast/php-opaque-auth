@@ -11,13 +11,11 @@ declares these symbols. It is not needed in production or your Docker runtime.
 ## IDE setup
 
 - **PhpStorm:** add this directory as an external PHP library under
-  **Settings → PHP → Include Path**. Avoid indexing the earlier PHP facade as
-  another declaration of the same classes.
+  **Settings → PHP → Include Path**.
 - **VS Code / Intelephense:** add this directory to
   `intelephense.environment.includePaths` (use an absolute path when it lives
   outside the workspace). If the whole checkout is already indexed, the stub
-  is available without an extra include path; exclude `php/Opaque.php` from
-  indexing to avoid competing facade declarations.
+  is available without an extra include path.
 
 Point the IDE at this directory in your extension checkout; no Composer package
 is required. Use the stub from the same revision as the native extension.

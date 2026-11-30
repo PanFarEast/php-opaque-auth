@@ -13,18 +13,21 @@ to install. You do not need a local source checkout or a GitHub token.
 
 ### Prerequisites
 
-- Linux or Darwin, with PHP 8.3, 8.4, or 8.5.
+- Linux or Darwin, with PHP 8.3, 8.4, 8.5, or 8.6.
 - PHP development headers, `phpize`, and `php-config` matching the PHP runtime
   that will load the extension, including its NTS/ZTS and debug mode.
-- Rust 1.88 or newer and Cargo.
+- Rust 1.95 or newer and Cargo.
 - Clang and libclang, a C compiler, make, autoconf, and libtool.
 - Git and unzip for package installation.
 - [PIE](https://github.com/php/pie); the verified version is 1.5.5.
 - Composer is optional for application dependency management, not required to
   use the native API.
 
-Linux x86_64 non-debug NTS and ZTS builds have been verified on PHP 8.3.36,
-8.4.27, and 8.5.12. Darwin builds are supported by the build script but
+Linux x86_64 non-debug NTS and ZTS builds were verified on PHP 8.3.36,
+8.4.27, and 8.5.12. With `ext-php-rs` 0.16.5 and Rust 1.95, the full suite has
+passed on PHP 8.5.13 ZTS and PHP 8.6.0 ZTS, including JavaScript interoperability
+and PIE install/remove/reinstall checks. PHP 8.6 NTS remains unverified.
+Darwin builds are supported by the build script but
 unverified. Other architectures and debug builds are unverified; Windows is
 unsupported.
 
@@ -104,11 +107,10 @@ so dependency installation checks for the enabled module. Run Composer with the
 same PHP runtime used by the application.
 
 If upgrading an earlier unpublished checkout, rebuild the extension and remove
-old `php/Opaque.php` includes or the local facade dependency. Older copies with
-unconditional class declarations conflict with native classes when explicitly
-included; the current checkout guards those declarations. Public calls and
-serialized protocol state remain unchanged. Keep your application's autoloader
-for unrelated dependencies.
+old `php/Opaque.php` includes or the local facade dependency. The compatibility
+facade and its Composer package have been removed; the extension provides the
+public classes directly. Public calls and serialized protocol state remain
+unchanged. Keep your application's autoloader for unrelated dependencies.
 
 ### Remove the native extension
 
@@ -131,7 +133,7 @@ needed:
 ```dockerfile
 ARG PHP_IMAGE=php:8.3-cli-bookworm
 FROM ${PHP_IMAGE} AS php-base
-FROM rust:1.88-bookworm AS rust-toolchain
+FROM rust:1.95-bookworm AS rust-toolchain
 
 FROM php-base AS extension-builder
 COPY --from=rust-toolchain /usr/local/cargo /usr/local/cargo
@@ -245,7 +247,7 @@ Maintainers publish Git tags, not Packagist packages. For each stable release:
    validate the root PIE metadata (`composer validate --strict`). Composer
    derives the package version from the tag; do not add a hard-coded `version`
    field to the package manifest.
-2. Run the full PHP 8.3–8.5 NTS/ZTS suite and review the release commit. Push that
+2. Run the full PHP 8.3–8.6 NTS/ZTS suite and review the release commit. Push that
    commit, then publish an annotated `vX.Y.Z` tag pointing to it. Repository
    ownership and release approval remain with the maintainer; use their normal
    authenticated Git setup. No registry credential or automated publishing token

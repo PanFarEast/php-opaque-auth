@@ -28,12 +28,10 @@ php -d zend.exception_ignore_args=1 "$root/tests/pie/installed.php"
 
 cd "$work/app"
 php -r '
-$root = $argv[1];
 file_put_contents("composer.json", json_encode([
-    "repositories" => [["type" => "path", "url" => $root . "/php"]],
-    "require" => ["panfareast/opaque-auth-php" => "*@dev"],
+    "require" => ["ext-opaque_auth" => "*"],
 ], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT));
-' "$root"
+'
 composer install --no-interaction --no-progress
 php -d zend.exception_ignore_args=1 "$root/tests/pie/installed.php" "$work/app/vendor/autoload.php"
 php "$root/tests/pie/enabled.php" 1

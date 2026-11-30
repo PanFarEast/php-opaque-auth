@@ -2,7 +2,7 @@
 
 PHP extension `opaque-auth`, distributed from [GitHub](https://github.com/panfareast/php-opaque-auth). It is not published on Packagist; configure the GitHub VCS repository in PIE to install a tagged release.
 
-Native PHP OPAQUE protocol extension built on [`opaque-ke`](https://crates.io/crates/opaque-ke) and [`ext-php-rs`](https://ext-php.rs/), targeting PHP 8.3–8.5.
+Native PHP OPAQUE protocol extension built on [`opaque-ke`](https://crates.io/crates/opaque-ke) and [`ext-php-rs`](https://ext-php.rs/), targeting PHP 8.3–8.6.
 
 > **Compatibility scope:** the interoperability suite targets [`@serenity-kit/opaque` **1.1.0**](https://www.npmjs.com/package/@serenity-kit/opaque/v/1.1.0), using Ristretto255/TripleDH/SHA-512. Passing tests demonstrate only the versions and configurations exercised, not interoperability certification or a security audit. P-256 is not supported.
 
@@ -17,7 +17,7 @@ The default target is the same Ristretto255 suite used by `@serenity-kit/opaque`
 See the [installation guide](docs/installation.md) for PIE setup and a multi-stage
 Docker build that keeps Rust and build dependencies out of the final image.
 
-The extension can be built and installed with [PIE](https://github.com/php/pie). The test environment pins PIE 1.5.5 and Composer 2.11.1. It requires Rust 1.88+, Cargo, Clang and libclang, PHP 8.3–8.5 development headers and matching `phpize`/`php-config`, plus make, autoconf, libtool, a C compiler, and Git/unzip. Linux x86_64 non-debug NTS and ZTS builds are verified on PHP 8.3.36, 8.4.27, and 8.5.12; PIE metadata explicitly permits both thread modes. Darwin builds are supported by the build script but unverified. Match the runtime's PHP API, thread mode, and debug mode when building; artifacts are not interchangeable. Other architectures and debug builds are unverified. Windows is not supported.
+The extension can be built and installed with [PIE](https://github.com/php/pie). The test environment pins PIE 1.5.5 and Composer 2.11.1. It requires Rust 1.95+, Cargo, Clang and libclang, PHP 8.3–8.6 development headers and matching `phpize`/`php-config`, plus make, autoconf, libtool, a C compiler, and Git/unzip. Linux x86_64 non-debug NTS and ZTS builds were verified on PHP 8.3.36, 8.4.27, and 8.5.12. With `ext-php-rs` 0.16.5 and Rust 1.95, the full suite has passed on PHP 8.5.13 ZTS and PHP 8.6.0 ZTS, including JavaScript interoperability and PIE install/remove/reinstall checks; PHP 8.6 NTS remains unverified. PIE metadata explicitly permits both thread modes. Darwin builds are supported by the build script but unverified. Match the runtime's PHP API, thread mode, and debug mode when building; artifacts are not interchangeable. Other architectures and debug builds are unverified. Windows is not supported.
 
 | Component | Name |
 | --- | --- |
@@ -56,7 +56,7 @@ pie uninstall panfareast/opaque-auth \
 
 ## Build from source
 
-Requirements: Rust 1.88+ (needed by the PHP 8.5-capable `ext-php-rs` dependency), PHP development headers for the target ABI, and the system dependencies required by `ext-php-rs` (including Clang).
+Requirements: Rust 1.95+ (needed by the locked dependencies of `ext-php-rs` 0.16.5), PHP development headers for the target ABI, and the system dependencies required by `ext-php-rs` (including Clang).
 
 ```sh
 cargo build --release
@@ -145,6 +145,6 @@ docker build --build-arg PHP_VERSION=8.3 --build-arg PHP_VARIANT=zts -t opaque-c
 docker run --rm -v "$PWD:/work" opaque-check:8.3-zts sh tests/check.sh
 ```
 
-The [GitHub Actions workflow](.github/workflows/checks.yml) runs the same checks for PHP 8.3, 8.4, and 8.5 in both NTS (`PHP_VARIANT=cli`) and ZTS (`PHP_VARIANT=zts`) modes on a Docker-capable runner. Tests verify the requested runtime version/thread mode and the debug and installed release artifacts' module build IDs. Default Cargo target directories are isolated by PHP version and variant. Cross-runtime tests exchange registration and login messages in both client/server directions, checking shared keys and encoding. Tests cover the memory-constrained/default and a custom KSF; the approximately 2 GiB RFC profile is not exercised. No compatibility is claimed for `@serenity-kit/opaque-p256` or for untested package versions/configurations.
+The [GitHub Actions workflow](.github/workflows/checks.yml) runs the same checks for PHP 8.3, 8.4, 8.5, and 8.6 in both NTS (`PHP_VARIANT=cli`) and ZTS (`PHP_VARIANT=zts`) modes on a Docker-capable runner. Tests verify the requested runtime version/thread mode and the debug and installed release artifacts' module build IDs. Default Cargo target directories are isolated by PHP version and variant. Cross-runtime tests exchange registration and login messages in both client/server directions, checking shared keys and encoding. Tests cover the memory-constrained/default and a custom KSF; the approximately 2 GiB RFC profile is not exercised. No compatibility is claimed for `@serenity-kit/opaque-p256` or for untested package versions/configurations.
 
 On stable `vX.Y.Z` tag pushes, the release-install matrix additionally installs the exact public version in containers containing only the test harness, checks package source/distribution commit references and native ABI, and completes registration/login without Composer or a facade. See [release preparation](docs/installation.md#release-preparation) for the publishing steps.

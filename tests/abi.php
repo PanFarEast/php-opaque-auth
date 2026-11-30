@@ -5,7 +5,7 @@ function verifyTargetRuntime(): void
 {
     $version = getenv('OPAQUE_TEST_PHP_VERSION');
     $variant = getenv('OPAQUE_TEST_PHP_VARIANT');
-    if (!in_array($variant, ['cli', 'zts'], true) || !in_array($version, ['8.3', '8.4', '8.5'], true)) {
+    if (!in_array($variant, ['cli', 'zts'], true) || !in_array($version, ['8.3', '8.4', '8.5', '8.6'], true)) {
         throw new RuntimeException('The test environment must declare the target PHP version and variant');
     }
     if (PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION !== $version || (bool) PHP_ZTS !== ($variant === 'zts')) {

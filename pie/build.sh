@@ -20,11 +20,11 @@ PHP=$("$PHP_CONFIG" --php-binary) || fail 'php-config must identify the target P
 require_tool "$PHP"
 export PHP
 
-rustc --version | awk '{ split($2, v, "."); exit !(v[1] > 1 || (v[1] == 1 && v[2] >= 88)) }' \
-    || fail 'Rust 1.88 or newer is required; update the Rust toolchain.'
+rustc --version | awk '{ split($2, v, "."); exit !(v[1] > 1 || (v[1] == 1 && v[2] >= 95)) }' \
+    || fail 'Rust 1.95 or newer is required; update the Rust toolchain.'
 php_version=$("$PHP_CONFIG" --vernum)
-test "$php_version" -ge 80300 && test "$php_version" -lt 80600 \
-    || fail 'PHP 8.3, 8.4, or 8.5 development tools are required.'
+test "$php_version" -ge 80300 && test "$php_version" -lt 80700 \
+    || fail 'PHP 8.3, 8.4, 8.5, or 8.6 development tools are required.'
 include_dir=$("$PHP_CONFIG" --include-dir)
 test -f "$include_dir/main/php.h" && test -f "$include_dir/Zend/zend.h" \
     || fail 'PHP development headers are missing; install headers matching the target PHP ABI.'

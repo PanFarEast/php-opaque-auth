@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// Exercise native-only installation first; an optional autoloader checks the
-// migration path in a separate process without supplying the public classes.
+// Exercise native-only installation first; an optional Composer autoloader must
+// coexist with the extension without supplying the public classes.
 if (isset($argv[1])) require $argv[1];
 foreach (['Opaque\\Client', 'Opaque\\Server'] as $class) {
     if (!class_exists($class, false) || !(new ReflectionClass($class))->isInternal()) {

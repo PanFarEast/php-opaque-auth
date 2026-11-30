@@ -8,7 +8,7 @@ use ext_php_rs::{
 };
 
 // ext-php-rs does not yet expose Zend's parameter-attribute helper. This is the
-// exported API underlying zend_add_parameter_attribute in PHP 8.3–8.5.
+// exported API underlying zend_add_parameter_attribute in PHP 8.3–8.6.
 unsafe extern "C" {
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,

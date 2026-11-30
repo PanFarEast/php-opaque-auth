@@ -5,7 +5,7 @@
   "type": "php-ext",
   "license": ["MIT", "Apache-2.0"],
   "require": {
-    "php": ">=8.3 <8.6"
+    "php": ">=8.3 <8.7"
   },
   "php-ext": {
     "extension-name": "opaque_auth",

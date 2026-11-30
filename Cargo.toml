@@ -2,7 +2,7 @@
 name = "opaque-auth"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 license = "MIT OR Apache-2.0"
 description = "PHP extension for OPAQUE password-authenticated key exchange"
 repository = "https://github.com/panfareast/php-opaque-auth"
@@ -16,7 +16,7 @@ ristretto = []
 
 [dependencies]
 base64 = "0.22"
-ext-php-rs = "=0.16.3"
+ext-php-rs = "=0.16.5"
 opaque-ke = { version = "=4.0.1", features = ["std", "argon2"] }
 rand = "0.8"
 sha2 = "0.10"

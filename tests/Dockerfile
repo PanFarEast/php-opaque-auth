@@ -1,6 +1,6 @@
 ARG PHP_VERSION=8.3
 ARG PHP_VARIANT=cli
-FROM rust:1.88-bookworm AS rust
+FROM rust:1.95-bookworm AS rust
 
 FROM php:${PHP_VERSION}-${PHP_VARIANT}-bookworm
 COPY --from=rust /usr/local/cargo /usr/local/cargo
